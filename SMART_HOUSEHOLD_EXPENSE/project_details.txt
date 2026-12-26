@@ -1,0 +1,45 @@
+
+========== models\expense_model.py ==========
+
+========== models\income_model.py ==========
+
+========== models\bill_model.py ==========
+
+========== models\budget_model.py ==========
+
+========== models\category_model.py ==========
+
+========== assets\styles\style.qss ==========
+* { font-family: "Segoe UI", "Inter", sans-serif; font-size: 13px; }
+QMainWindow, QWidget { background: #F4F6FA; color: #202B3C; }
+#sidebar { background: #14243B; }
+#brand { color: #FFFFFF; font-size: 25px; font-weight: 800; }
+#sidebarCaption { color: #8294AE; font-size: 10px; font-weight: 700; letter-spacing: 1.8px; }
+#sidebarFoot { color: #8192A9; font-size: 11px; }
+QPushButton#navButton { text-align: left; color: #B7C4D6; background: transparent; border: 0; border-radius: 9px; padding: 13px 10px; font-weight: 600; }
+QPushButton#navButton:hover { background: #203752; color: white; }
+QPushButton#navButton:checked { background: #2E496B; color: white; }
+#headerWelcome { color: #526176; font-weight: 600; }
+#pageTitle { color: #17263C; font-size: 25px; font-weight: 800; }
+#muted { color: #8793A5; font-size: 12px; }
+#panel, #summaryCard { background: #FFFFFF; border: 1px solid #E8ECF2; border-radius: 13px; }
+#panelTitle { color: #25344A; font-size: 15px; font-weight: 750; }
+#cardLabel { color: #78869A; font-size: 12px; font-weight: 650; }
+#cardAmount { color: #182A42; font-size: 23px; font-weight: 800; padding: 4px 0; }
+QPushButton#primaryButton { color: white; background: #3569C8; border: 0; border-radius: 8px; padding: 10px 17px; font-weight: 700; }
+QPushButton#primaryButton:hover { background: #2859B1; }
+QLineEdit,QComboBox,QDoubleSpinBox,QDateEdit,QSpinBox,QTextEdit { background: white; border: 1px solid #DCE3ED; border-radius: 7px; padding: 8px; min-height: 20px; }
+QTableWidget { background: white; alternate-background-color: #F8FAFD; border: 1px solid #E8ECF2; border-radius: 10px; gridline-color: #EDF0F5; padding: 5px; }
+QHeaderView::section { background: #F0F3F8; color: #627187; border: 0; padding: 10px; font-weight: 700; }
+QTableWidget::item { padding: 7px; }
+QDialog { background: #F7F8FB; }
+QLabel { background: transparent; }
+
+========== utils\currency_utils.py ==========
+
+========== utils\date_utils.py ==========
+
+========== utils\validators.py ==========
+
+========== requirements.txt ==========
+PySide6>=6.6\nmatplotlib>=3.8\n

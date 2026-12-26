@@ -1,0 +1,324 @@
+
+========== main.py ==========
+import sys
+from PySide6.QtWidgets import QApplication
+from config import APP_NAME, STYLE_FILE
+from ui.main_window import MainWindow
+
+def main():
+    app = QApplication(sys.argv)
+    app.setApplicationName(APP_NAME)
+    app.setStyle("Fusion")
+    if STYLE_FILE.exists():
+        app.setStyleSheet(STYLE_FILE.read_text(encoding="utf-8"))
+    window = MainWindow()
+    window.show()
+    sys.exit(app.exec())
+
+if __name__ == "__main__":
+    main()
+
+========== config.py ==========
+from pathlib import Path
+PROJECT_ROOT = Path(__file__).resolve().parent
+ASSETS_DIR = PROJECT_ROOT / "assets"
+STYLE_FILE = ASSETS_DIR / "styles" / "style.qss"
+APP_NAME = "Smart Household"
+APP_VERSION = "1.0.0"
+CURRENCY_SYMBOL = "₹"
+DEFAULT_WINDOW_WIDTH, DEFAULT_WINDOW_HEIGHT = 1440, 900
+MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT = 1100, 700
+
+========== ui\main_window.py ==========
+from PySide6.QtWidgets import QMainWindow,QWidget,QHBoxLayout,QVBoxLayout,QStackedWidget,QMessageBox
+from config import APP_NAME,DEFAULT_WINDOW_WIDTH,DEFAULT_WINDOW_HEIGHT,MIN_WINDOW_WIDTH,MIN_WINDOW_HEIGHT
+from ui.components.sidebar import Sidebar
+from ui.components.header import Header
+from ui.pages.dashboard import DashboardPage
+from ui.pages.expenses import ExpensesPage
+from ui.pages.income import IncomePage
+from ui.pages.bills import BillsPage
+from ui.pages.budgets import BudgetsPage
+from ui.pages.reports import ReportsPage
+from ui.pages.settings import SettingsPage
+
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__(); self.setWindowTitle(APP_NAME); self.resize(DEFAULT_WINDOW_WIDTH,DEFAULT_WINDOW_HEIGHT); self.setMinimumSize(MIN_WINDOW_WIDTH,MIN_WINDOW_HEIGHT)
+        central=QWidget(); self.setCentralWidget(central); outer=QHBoxLayout(central); outer.setContentsMargins(0,0,0,0); outer.setSpacing(0)
+        self.sidebar=Sidebar(); self.sidebar.setFixedWidth(245); outer.addWidget(self.sidebar)
+        content=QWidget(); col=QVBoxLayout(content); col.setContentsMargins(28,22,28,20); col.setSpacing(0)
+        col.addWidget(Header()); self.stack=QStackedWidget(); col.addWidget(self.stack,1); outer.addWidget(content,1)
+        self.pages={"dashboard":DashboardPage(),"expenses":ExpensesPage(),"income":IncomePage(),"bills":BillsPage(),
+                    "budgets":BudgetsPage(),"reports":ReportsPage(),"settings":SettingsPage()}
+        for page in self.pages.values(): self.stack.addWidget(page)
+        self.sidebar.page_selected.connect(self.navigate); self.navigate("dashboard")
+    def navigate(self,key):
+        page=self.pages.get(key)
+        if page is None: return
+        self.stack.setCurrentWidget(page); self.sidebar.set_active(key)
+        if hasattr(page,"refresh"):
+            try: page.refresh()
+            except Exception as e: QMessageBox.warning(self,"Refresh warning",str(e))
+
+========== ui\service_gateway.py ==========
+"""UI adapter only. No database access or business logic."""
+from importlib import import_module
+
+USE_MOCK_DATA = True  # Set False once backend services match the contract below.
+
+def _call(module, function, *args, **kwargs):
+    return getattr(import_module(module), function)(*args, **kwargs)
+
+def _dashboard_mock():
+    return {
+        "monthly_income": 78500, "monthly_expenses": 42680, "balance": 35820,
+        "upcoming_bills": [
+            {"name":"Electricity","due_date":"2026-12-28","amount":1850,"status":"Due soon"},
+            {"name":"Internet","due_date":"2026-12-30","amount":999,"status":"Upcoming"},
+            {"name":"Rent","due_date":"2027-01-01","amount":15000,"status":"Upcoming"}],
+        "recent_transactions": [
+            {"date":"2026-12-26","title":"Grocery shopping","category":"Groceries","amount":2450,"type":"Expense"},
+            {"date":"2026-12-25","title":"Monthly salary","category":"Salary","amount":65000,"type":"Income"},
+            {"date":"2026-12-24","title":"Fuel","category":"Transport","amount":1800,"type":"Expense"}],
+        "expense_breakdown": [
+            {"category":"Housing","amount":16000},{"category":"Groceries","amount":9500},
+            {"category":"Transport","amount":6200},{"category":"Utilities","amount":4200},
+            {"category":"Other","amount":6780}]}
+
+def dashboard_summary():
+    return _dashboard_mock() if USE_MOCK_DATA else _call("services.dashboard_service","get_dashboard_summary")
+
+def list_records(kind, filters=None):
+    if USE_MOCK_DATA:
+        d = _dashboard_mock()
+        demo = {
+            "expenses": d["recent_transactions"],
+            "income": [{"date":"2026-12-25","source":"Salary","amount":65000,"notes":"Monthly salary"}],
+            "bills": d["upcoming_bills"],
+            "budgets": [{"category":"Groceries","limit":12000,"spent":9500},{"category":"Transport","limit":8000,"spent":6200}]}
+        return demo[kind]
+    module = {"expenses":"services.expense_service","income":"services.income_service",
+              "bills":"services.bill_service","budgets":"services.budget_service"}[kind]
+    fn = "list_budgets" if kind == "budgets" else f"list_{kind}"
+    return _call(module, fn, **({"filters":filters} if kind != "budgets" else {}))
+
+def add_record(kind, payload):
+    if USE_MOCK_DATA:
+        return {"id":"demo", **payload}
+    module = {"expenses":"services.expense_service","income":"services.income_service",
+              "bills":"services.bill_service","budgets":"services.budget_service"}[kind]
+    fn = {"expenses":"add_expense","income":"add_income","bills":"add_bill","budgets":"add_budget"}[kind]
+    return _call(module, fn, payload)
+
+def monthly_report(year, month):
+    if USE_MOCK_DATA:
+        d = _dashboard_mock()
+        return {"income":78500,"expenses":42680,"balance":35820,"category_breakdown":d["expense_breakdown"]}
+    return _call("services.report_service","get_monthly_report",year,month)
+
+def get_settings():
+    return {"household_name":"My Household","monthly_budget":50000,"reminder_days":3} if USE_MOCK_DATA else _call("services.settings_service","get_settings")
+
+def save_settings(payload):
+    return payload if USE_MOCK_DATA else _call("services.settings_service","save_settings",payload)
+
+========== ui\components\common.py ==========
+from PySide6.QtWidgets import QFrame, QLabel, QVBoxLayout, QHBoxLayout, QPushButton
+
+def money(value):
+    try: return f"₹{float(value):,.2f}"
+    except (TypeError, ValueError): return "₹0.00"
+
+class PageTitle(QFrame):
+    def __init__(self, title, subtitle="", action_text=None, action=None):
+        super().__init__()
+        row=QHBoxLayout(self); row.setContentsMargins(0,0,0,12)
+        col=QVBoxLayout(); h=QLabel(title); h.setObjectName("pageTitle"); col.addWidget(h)
+        if subtitle:
+            s=QLabel(subtitle); s.setObjectName("muted"); col.addWidget(s)
+        row.addLayout(col); row.addStretch()
+        if action_text:
+            b=QPushButton(action_text); b.setObjectName("primaryButton"); b.clicked.connect(action); row.addWidget(b)
+
+class Panel(QFrame):
+    def __init__(self, title=None):
+        super().__init__(); self.setObjectName("panel")
+        self.layout_box=QVBoxLayout(self); self.layout_box.setContentsMargins(18,16,18,18); self.layout_box.setSpacing(12)
+        if title:
+            label=QLabel(title); label.setObjectName("panelTitle"); self.layout_box.addWidget(label)
+
+========== ui\components\charts.py ==========
+from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
+from matplotlib.figure import Figure
+from PySide6.QtWidgets import QWidget, QVBoxLayout
+
+class ExpenseChart(QWidget):
+    def __init__(self,data=None):
+        super().__init__(); layout=QVBoxLayout(self); layout.setContentsMargins(0,0,0,0)
+        self.figure=Figure(figsize=(5,3),dpi=100); self.canvas=FigureCanvasQTAgg(self.figure); layout.addWidget(self.canvas)
+        self.update_data(data or [])
+    def update_data(self,data):
+        self.figure.clear(); ax=self.figure.add_subplot(111)
+        labels=[str(x.get("category","Other")) for x in data]
+        values=[float(x.get("amount",0)) for x in data]
+        if values and sum(values)>0:
+            ax.pie(values,labels=labels,autopct="%1.0f%%",startangle=90,textprops={"fontsize":8},wedgeprops={"width":0.42})
+            ax.axis("equal")
+        else:
+            ax.text(.5,.5,"No expense data yet",ha="center",va="center"); ax.axis("off")
+        self.figure.tight_layout(); self.canvas.draw()
+
+========== ui\components\sidebar.py ==========
+from PySide6.QtWidgets import QFrame,QVBoxLayout,QLabel,QPushButton,QSpacerItem,QSizePolicy
+from PySide6.QtCore import Signal
+
+class Sidebar(QFrame):
+    page_selected=Signal(str)
+    ITEMS=[("⌂","Dashboard","dashboard"),("↘","Expenses","expenses"),("↗","Income","income"),
+           ("▣","Bills & reminders","bills"),("◫","Budgets","budgets"),("▥","Reports","reports"),("⚙","Settings","settings")]
+    def __init__(self):
+        super().__init__(); self.setObjectName("sidebar")
+        box=QVBoxLayout(self); box.setContentsMargins(18,24,18,20); box.setSpacing(8)
+        brand=QLabel("smart\nhousehold"); brand.setObjectName("brand"); box.addWidget(brand)
+        cap=QLabel("PERSONAL FINANCE"); cap.setObjectName("sidebarCaption"); box.addWidget(cap); box.addSpacing(28)
+        self.buttons={}
+        for icon,label,key in self.ITEMS:
+            b=QPushButton(f"  {icon}     {label}"); b.setObjectName("navButton"); b.setCheckable(True)
+            b.clicked.connect(lambda checked=False,k=key:self.page_selected.emit(k)); self.buttons[key]=b; box.addWidget(b)
+        box.addItem(QSpacerItem(10,10,QSizePolicy.Policy.Minimum,QSizePolicy.Policy.Expanding))
+        foot=QLabel("Your money, in focus."); foot.setObjectName("sidebarFoot"); box.addWidget(foot)
+        self.set_active("dashboard")
+    def set_active(self,key):
+        for name,b in self.buttons.items(): b.setChecked(name==key)
+
+========== ui\components\header.py ==========
+from PySide6.QtWidgets import QFrame,QHBoxLayout,QLabel
+from PySide6.QtCore import QDate
+class Header(QFrame):
+    def __init__(self):
+        super().__init__(); row=QHBoxLayout(self); row.setContentsMargins(0,0,0,18)
+        label=QLabel("Good day! Here's your household overview."); label.setObjectName("headerWelcome"); row.addWidget(label); row.addStretch()
+        date=QLabel(QDate.currentDate().toString("dddd, d MMMM yyyy")); date.setObjectName("muted"); row.addWidget(date)
+
+========== ui\components\summary_cards.py ==========
+from PySide6.QtWidgets import QFrame, QLabel, QVBoxLayout, QGridLayout
+from ui.components.common import money
+
+class SummaryCard(QFrame):
+    def __init__(self,title,value,caption):
+        super().__init__(); self.setObjectName("summaryCard")
+        box=QVBoxLayout(self); box.setContentsMargins(18,16,18,16)
+        a=QLabel(title); a.setObjectName("cardLabel")
+        b=QLabel(money(value)); b.setObjectName("cardAmount")
+        c=QLabel(caption); c.setObjectName("muted")
+        box.addWidget(a); box.addWidget(b); box.addWidget(c)
+
+class SummaryCards(QFrame):
+    def __init__(self,data):
+        super().__init__(); grid=QGridLayout(self); grid.setContentsMargins(0,0,0,0); grid.setSpacing(14)
+        cards=[("Monthly income",data.get("monthly_income",0),"Received this month"),
+               ("Monthly expenses",data.get("monthly_expenses",0),"Spent this month"),
+               ("Remaining balance",data.get("balance",0),"Income minus expenses"),
+               ("Upcoming bills",len(data.get("upcoming_bills",[])),"Payments approaching")]
+        for i,args in enumerate(cards): grid.addWidget(SummaryCard(*args),0,i)
+
+========== ui\pages\dashboard.py ==========
+from PySide6.QtWidgets import QWidget,QVBoxLayout,QGridLayout,QTableWidget,QTableWidgetItem,QHeaderView
+from ui.components.common import PageTitle,Panel,money
+from ui.components.summary_cards import SummaryCards
+from ui.components.charts import ExpenseChart
+from ui.service_gateway import dashboard_summary
+
+class DashboardPage(QWidget):
+    def __init__(self,parent=None):
+        super().__init__(); self.root=QVBoxLayout(self); self.root.setContentsMargins(28,24,28,28); self.root.setSpacing(16)
+        self.root.addWidget(PageTitle("Dashboard","A clear picture of your household finances."))
+        self.cards=SummaryCards({}); self.root.addWidget(self.cards)
+        grid=QGridLayout(); grid.setSpacing(16)
+        cp=Panel("Expense breakdown"); self.chart=ExpenseChart(); cp.layout_box.addWidget(self.chart); grid.addWidget(cp,0,0)
+        bp=Panel("Upcoming bills"); self.bills=self._table(["Bill","Due date","Amount","Status"]); bp.layout_box.addWidget(self.bills); grid.addWidget(bp,0,1)
+        rp=Panel("Recent transactions"); self.recent=self._table(["Date","Description","Category","Amount","Type"]); rp.layout_box.addWidget(self.recent); grid.addWidget(rp,1,0,1,2)
+        self.root.addLayout(grid,1); self.refresh()
+    def _table(self,headers):
+        t=QTableWidget(0,len(headers)); t.setHorizontalHeaderLabels(headers); t.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        t.verticalHeader().hide(); t.setAlternatingRowColors(True); t.setMinimumHeight(145); return t
+    def refresh(self):
+        data=dashboard_summary()
+        old=self.root.itemAt(1).widget(); self.root.removeWidget(old); old.deleteLater()
+        self.cards=SummaryCards(data); self.root.insertWidget(1,self.cards); self.chart.update_data(data.get("expense_breakdown",[]))
+        for table,rows,keys in [(self.bills,data.get("upcoming_bills",[]),("name","due_date","amount","status")),
+                                (self.recent,data.get("recent_transactions",[]),("date","title","category","amount","type"))]:
+            table.setRowCount(len(rows))
+            for r,item in enumerate(rows):
+                for c,key in enumerate(keys):
+                    v=money(item.get(key)) if key=="amount" else item.get(key,"")
+                    table.setItem(r,c,QTableWidgetItem(str(v)))
+
+========== ui\pages\expenses.py ==========
+from ui.pages.base_page import RecordsPage
+class ExpensesPage(RecordsPage):
+    def __init__(self,parent=None):
+        super().__init__("expenses","Expenses","Track where your household money goes.",[('date', 'Date'), ('title', 'Description'), ('category', 'Category'), ('amount', 'Amount'), ('payment_method', 'Payment')],parent)
+
+========== ui\pages\income.py ==========
+from ui.pages.base_page import RecordsPage
+class IncomePage(RecordsPage):
+    def __init__(self,parent=None):
+        super().__init__("income","Income","Keep household income sources in one place.",[('date', 'Date'), ('source', 'Source'), ('amount', 'Amount'), ('notes', 'Notes')],parent)
+
+========== ui\pages\bills.py ==========
+from ui.pages.base_page import RecordsPage
+class BillsPage(RecordsPage):
+    def __init__(self,parent=None):
+        super().__init__("bills","Bills & reminders","Stay ahead of due dates and recurring payments.",[('name', 'Bill'), ('due_date', 'Due date'), ('amount', 'Amount'), ('status', 'Status'), ('category', 'Category')],parent)
+
+========== ui\pages\budgets.py ==========
+from ui.pages.base_page import RecordsPage
+class BudgetsPage(RecordsPage):
+    def __init__(self,parent=None):
+        super().__init__("budgets","Budgets","Set category limits and monitor spending.",[('category', 'Category'), ('limit', 'Monthly limit'), ('spent', 'Spent')],parent)
+
+========== ui\pages\reports.py ==========
+from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QSpinBox,QPushButton,QMessageBox
+from PySide6.QtCore import QDate
+from ui.components.common import PageTitle,Panel,money
+from ui.components.charts import ExpenseChart
+from ui.service_gateway import monthly_report
+class ReportsPage(QWidget):
+    def __init__(self,parent=None):
+        super().__init__(); root=QVBoxLayout(self); root.setContentsMargins(28,24,28,28)
+        root.addWidget(PageTitle("Reports","Review monthly income, expenses and category trends."))
+        row=QHBoxLayout(); self.year=QSpinBox(); self.year.setRange(2000,2100); self.year.setValue(QDate.currentDate().year())
+        self.month=QSpinBox(); self.month.setRange(1,12); self.month.setValue(QDate.currentDate().month())
+        b=QPushButton("Generate report"); b.setObjectName("primaryButton"); b.clicked.connect(self.refresh)
+        row.addWidget(QLabel("Year")); row.addWidget(self.year); row.addWidget(QLabel("Month")); row.addWidget(self.month); row.addWidget(b); row.addStretch(); root.addLayout(row)
+        p=Panel("Monthly summary"); self.summary=QLabel("Choose a month and generate a report."); p.layout_box.addWidget(self.summary); root.addWidget(p)
+        cp=Panel("Spending by category"); self.chart=ExpenseChart(); cp.layout_box.addWidget(self.chart); root.addWidget(cp,1)
+    def refresh(self):
+        try:
+            d=monthly_report(self.year.value(),self.month.value())
+            self.summary.setText(f"Income  {money(d.get('income'))}    •    Expenses  {money(d.get('expenses'))}    •    Balance  {money(d.get('balance'))}")
+            self.chart.update_data(d.get("category_breakdown",[]))
+        except Exception as e: QMessageBox.critical(self,"Report error",str(e))
+
+========== ui\pages\settings.py ==========
+from PySide6.QtWidgets import QWidget,QVBoxLayout,QFormLayout,QLineEdit,QSpinBox,QPushButton,QMessageBox
+from ui.components.common import PageTitle,Panel
+from ui.service_gateway import get_settings,save_settings
+class SettingsPage(QWidget):
+    def __init__(self,parent=None):
+        super().__init__(); root=QVBoxLayout(self); root.setContentsMargins(28,24,28,28)
+        root.addWidget(PageTitle("Settings","Personalise your household workspace and reminders."))
+        p=Panel("Household preferences"); form=QFormLayout(); self.name=QLineEdit()
+        self.budget=QSpinBox(); self.budget.setRange(0,99999999); self.budget.setPrefix("₹ ")
+        self.days=QSpinBox(); self.days.setRange(0,30); self.days.setSuffix(" days before due date")
+        form.addRow("Household name",self.name); form.addRow("Monthly budget",self.budget); form.addRow("Bill reminder",self.days); p.layout_box.addLayout(form)
+        b=QPushButton("Save settings"); b.setObjectName("primaryButton"); b.clicked.connect(self.save); p.layout_box.addWidget(b); root.addWidget(p); root.addStretch(); self.load()
+    def load(self):
+        d=get_settings(); self.name.setText(str(d.get("household_name",""))); self.budget.setValue(int(d.get("monthly_budget",0))); self.days.setValue(int(d.get("reminder_days",3)))
+    def save(self):
+        try:
+            save_settings({"household_name":self.name.text().strip(),"monthly_budget":self.budget.value(),"reminder_days":self.days.value()})
+            QMessageBox.information(self,"Saved","Your preferences have been saved.")
+        except Exception as e: QMessageBox.critical(self,"Save failed",str(e))

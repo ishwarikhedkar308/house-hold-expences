@@ -1,24 +1,33 @@
-* { font-family: "Segoe UI", "Inter", sans-serif; font-size: 13px; }
-QMainWindow, QWidget { background: #F4F6FA; color: #202B3C; }
-#sidebar { background: #14243B; }
-#brand { color: #FFFFFF; font-size: 25px; font-weight: 800; }
-#sidebarCaption { color: #8294AE; font-size: 10px; font-weight: 700; letter-spacing: 1.8px; }
-#sidebarFoot { color: #8192A9; font-size: 11px; }
-QPushButton#navButton { text-align: left; color: #B7C4D6; background: transparent; border: 0; border-radius: 9px; padding: 13px 10px; font-weight: 600; }
-QPushButton#navButton:hover { background: #203752; color: white; }
-QPushButton#navButton:checked { background: #2E496B; color: white; }
-#headerWelcome { color: #526176; font-weight: 600; }
-#pageTitle { color: #17263C; font-size: 25px; font-weight: 800; }
-#muted { color: #8793A5; font-size: 12px; }
-#panel, #summaryCard { background: #FFFFFF; border: 1px solid #E8ECF2; border-radius: 13px; }
-#panelTitle { color: #25344A; font-size: 15px; font-weight: 750; }
-#cardLabel { color: #78869A; font-size: 12px; font-weight: 650; }
-#cardAmount { color: #182A42; font-size: 23px; font-weight: 800; padding: 4px 0; }
-QPushButton#primaryButton { color: white; background: #3569C8; border: 0; border-radius: 8px; padding: 10px 17px; font-weight: 700; }
-QPushButton#primaryButton:hover { background: #2859B1; }
-QLineEdit,QComboBox,QDoubleSpinBox,QDateEdit,QSpinBox,QTextEdit { background: white; border: 1px solid #DCE3ED; border-radius: 7px; padding: 8px; min-height: 20px; }
-QTableWidget { background: white; alternate-background-color: #F8FAFD; border: 1px solid #E8ECF2; border-radius: 10px; gridline-color: #EDF0F5; padding: 5px; }
-QHeaderView::section { background: #F0F3F8; color: #627187; border: 0; padding: 10px; font-weight: 700; }
-QTableWidget::item { padding: 7px; }
-QDialog { background: #F7F8FB; }
-QLabel { background: transparent; }
+* { font-family: "Segoe UI", "Arial"; font-size: 10pt; }
+QMainWindow, #root { background: #F4F6FA; }
+#sidebar { background: #111C35; }
+#brand { color: #FFFFFF; font-size: 15pt; font-weight: 700; letter-spacing: 1px; }
+#sidebarCaption { color: #8390AA; font-size: 8pt; font-weight: 700; letter-spacing: 1px; }
+#navButton { color: #B8C2D6; background: transparent; border: 0; border-radius: 8px; text-align: left; padding: 12px 10px; font-size: 10pt; }
+#navButton:hover { background: #1D2A48; color: white; }
+#navButton:checked { background: #315CE8; color: white; font-weight: 600; }
+#sidebarLine { color: #2B3854; }
+#sidebarFoot { color: #8793AA; font-size: 9pt; }
+#contentArea { background: #F4F6FA; }
+#eyebrow { color: #667085; font-size: 8pt; font-weight: 700; letter-spacing: 1.2px; }
+#muted { color: #7B8497; font-size: 9pt; }
+#pageTitle { color: #182230; font-size: 21pt; font-weight: 700; }
+#panelTitle { color: #182230; font-size: 12pt; font-weight: 700; padding-bottom: 5px; }
+#summaryCard, QFrame#summaryCard { background: white; border: 1px solid #E8ECF2; border-radius: 13px; }
+#cardLabel { color: #778197; font-size: 8pt; font-weight: 700; letter-spacing: .5px; }
+#cardValue { color: #17243C; font-size: 21pt; font-weight: 700; }
+#cardValue[accent="green"] { color: #14966B; }
+#cardValue[accent="red"] { color: #D64D5B; }
+#cardValue[accent="blue"] { color: #315CE8; }
+#panel { background: white; border: 1px solid #E8ECF2; border-radius: 13px; }
+QTableWidget { background: white; alternate-background-color: #F8FAFC; border: 0; gridline-color: #EDF0F4; color: #344054; selection-background-color: #E8EEFF; selection-color: #1D3FA8; }
+QHeaderView::section { background: #F8FAFC; color: #667085; border: 0; border-bottom: 1px solid #E7EBF1; padding: 10px; font-size: 8pt; font-weight: 700; }
+QLineEdit, QComboBox, QDateEdit, QDoubleSpinBox { background: white; color: #182230; border: 1px solid #D9DFE8; border-radius: 7px; padding: 9px 10px; min-height: 18px; }
+QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QDoubleSpinBox:focus { border: 1px solid #5275EF; }
+#primaryButton { background: #315CE8; color: white; border: 0; border-radius: 8px; padding: 10px 16px; font-weight: 600; }
+#primaryButton:hover { background: #244BD0; }
+#secondaryButton { background: white; color: #344054; border: 1px solid #D9DFE8; border-radius: 8px; padding: 9px 14px; }
+#avatar { background: #E8EEFF; color: #315CE8; border-radius: 18px; min-width: 36px; max-width: 36px; min-height: 36px; max-height: 36px; qproperty-alignment: AlignCenter; font-weight: 700; }
+#dialogTitle { color: #182230; font-size: 16pt; font-weight: 700; padding-bottom: 8px; }
+QDialog { background: #F8FAFC; }
+QCheckBox { color: #344054; spacing: 8px; }
