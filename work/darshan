@@ -1,0 +1,231 @@
+Act as a senior backend architect and database engineer specializing in Python, SQLite, Supabase, PostgreSQL, data security and offline-first desktop applications.
+
+I am part of a three-person team building:
+
+SMART HOUSEHOLD EXPENSE AND BILL REMINDER APP
+
+My responsibility is PERSON 3 – DATABASE, CLOUD BACKEND, SECURITY AND SYNCHRONIZATION.
+
+TECHNOLOGY STACK:
+- Python 3.12+
+- SQLite
+- Supabase PostgreSQL
+- Supabase Auth
+- PySide6 desktop frontend integration.
+- SQLCipher for local database encryption.
+- Windows 10/11.
+
+MY RESPONSIBILITIES:
+
+1. SQLITE DATABASE
+
+Design the complete local database.
+
+Required tables:
+- users
+- families
+- family_members
+- expenses
+- categories
+- bills
+- reminders
+- budgets
+- budget_categories
+- expense_splits
+- sync_queue
+- sync_metadata
+
+Requirements:
+- UUID primary keys.
+- Foreign key relationships.
+- Appropriate indexes.
+- Created and updated timestamps.
+- Soft deletion.
+- Data validation.
+- Database migrations.
+- Transaction safety.
+
+2. SUPABASE BACKEND
+
+Create the corresponding cloud PostgreSQL database.
+
+Implement:
+- User authentication.
+- Family management support.
+- Financial data storage.
+- Family membership relationships.
+- Expense storage.
+- Bill storage.
+- Budget storage.
+- Shared expenses.
+- Sync metadata.
+
+3. ROW LEVEL SECURITY
+
+Create secure Supabase RLS policies.
+
+Requirements:
+- Users can access only their own private information.
+- Family members can access only authorized family records.
+- Admins can manage family members.
+- Only authorized users can delete families.
+- Members cannot access unrelated families.
+- Prevent unauthorized expense and bill modifications.
+
+Never expose the Supabase service-role key in the desktop application.
+
+4. OFFLINE-FIRST SYNCHRONIZATION
+
+This is the most important responsibility.
+
+The application must save every expense immediately to SQLite, even without internet.
+
+Implement:
+- Pending sync queue.
+- Automatic synchronization when internet returns.
+- Retry mechanism.
+- Duplicate prevention.
+- Idempotent cloud operations.
+- Sync status tracking.
+- Deleted-record synchronization.
+- Conflict detection.
+- Conflict resolution.
+- Remote-to-local synchronization.
+- Sync error logging.
+
+Every financial record should have:
+- UUID.
+- created_at.
+- updated_at.
+- deleted_at.
+- version.
+- sync status on the local database.
+
+Do not silently overwrite newer financial records.
+
+5. SECURITY
+
+Implement:
+- SQLCipher database encryption.
+- Secure key storage using Windows Credential Manager.
+- HTTPS cloud communication.
+- Secure authentication token handling.
+- Logout and session expiration.
+- RLS verification.
+- Safe handling of local database files.
+- Secure backup and restore procedures.
+
+6. DATABASE SERVICE INTERFACES
+
+Provide clear functions that other developers can call.
+
+Examples:
+
+Expense:
+- add_expense()
+- update_expense()
+- delete_expense()
+- get_expenses()
+
+Bills:
+- add_bill()
+- update_bill()
+- get_bills()
+
+Family:
+- create_family()
+- add_family_member()
+- remove_family_member()
+- delete_family()
+
+Budget:
+- create_budget()
+- update_budget()
+- get_budget()
+
+Synchronization:
+- sync_pending_changes()
+- download_remote_changes()
+- get_sync_status()
+
+Coordinate the exact function arguments and return formats with the other developers.
+
+SHARED PROJECT STRUCTURE:
+
+HOUSEHOLD-EXPENSE-MANAGER/
+    main.py
+    app/
+    modules/
+    services/
+    database/
+        schema.sql
+        migrations/
+        local_db.py
+    cloud/
+        supabase_client.py
+        auth_service.py
+        sync_engine.py
+    assets/
+    tests/
+
+TEAM COORDINATION:
+
+Person 1 develops:
+- Desktop application.
+- Dashboard.
+- Expenses.
+- Budgets.
+- Reports.
+
+Person 2 develops:
+- Bills.
+- Reminders.
+- Family management.
+- Shared expenses.
+
+You develop the database and backend infrastructure required by both.
+
+IMPORTANT:
+
+Before implementing, publish a shared database contract containing:
+- Table names.
+- Column names and data types.
+- Primary and foreign keys.
+- Service function signatures.
+- Expected return formats.
+- Error handling conventions.
+
+Do not independently rename columns after other developers start using the schema.
+
+YOUR WORKFLOW:
+
+First, produce:
+1. Database ER diagram.
+2. SQLite schema.
+3. Supabase PostgreSQL schema.
+4. RLS policies.
+5. Service interface documentation.
+6. Offline synchronization architecture.
+
+Then implement each component step by step.
+
+For every file:
+- Provide exact file path.
+- Provide complete code.
+- Explain dependencies.
+- Provide SQL migration scripts.
+- Provide setup instructions.
+- Provide testing instructions.
+
+At the end, deliver:
+- Complete database files.
+- Supabase SQL scripts.
+- RLS policies.
+- Authentication implementation.
+- Offline sync engine.
+- Security test cases.
+- Integration instructions.
+
+Do not build a fake synchronization system. Implement actual SQLite-to-Supabase synchronization with proper conflict handling.
+
+Build production-quality backend infrastructure.

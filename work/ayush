@@ -1,0 +1,180 @@
+Act as a senior Python desktop application developer specializing in PySide6 and household finance management systems.
+
+I am part of a three-person development team building:
+
+SMART HOUSEHOLD EXPENSE AND BILL REMINDER APP
+
+My responsibility is PERSON 2 – BILLS, REMINDERS AND FAMILY MANAGEMENT.
+
+TECHNOLOGY STACK:
+- Python 3.12+
+- PySide6
+- SQLite
+- Supabase will be integrated by Person 3.
+- Windows 10/11.
+
+MY RESPONSIBILITIES:
+
+1. BILL MANAGEMENT
+
+Build a complete bill management module.
+
+Features:
+- Add bills.
+- Edit bills.
+- Delete bills.
+- Electricity bills.
+- Water bills.
+- Internet bills.
+- Mobile recharge.
+- House rent.
+- Loan EMIs.
+- Insurance.
+- Custom bills.
+- Bill amount.
+- Bill due date.
+- Recurring bill frequency.
+- Payment status.
+- Mark bill as paid.
+- Payment history.
+- Pending and overdue bill tracking.
+
+2. REMINDER SYSTEM
+
+Build a reminder system.
+
+Features:
+- Remind users before the due date.
+- Configure reminder intervals.
+- Upcoming bills notifications.
+- Due today notifications.
+- Overdue notifications.
+- Recurring reminders.
+- Desktop notifications.
+- Prevent duplicate notifications.
+- Continue working offline.
+
+Default reminder schedule:
+- 7 days before.
+- 3 days before.
+- 1 day before.
+- On due date.
+
+Allow users to customize this schedule.
+
+3. FAMILY MANAGEMENT
+
+Build family management functionality.
+
+Features:
+- Create family.
+- Edit family name.
+- Delete family.
+- Add family members.
+- Remove family members.
+- Assign family owner.
+- Support admin and member roles.
+- Display member information.
+- Track member-specific expenses.
+- Track total family spending.
+
+4. SHARED EXPENSE MANAGEMENT
+
+Implement:
+- Equal expense splitting.
+- Custom amount splitting.
+- Percentage-based splitting.
+- Member-wise contribution.
+- Paid-by member tracking.
+- Outstanding balance calculation.
+- Shared expense history.
+
+Example:
+
+A family spends ₹3,000 on groceries.
+
+Member A: ₹1,000
+Member B: ₹1,000
+Member C: ₹1,000
+
+Total: ₹3,000.
+
+5. DATA SAFETY
+
+- Never permanently delete historical financial records simply because a member is removed.
+- Implement soft deletion where appropriate.
+- Preserve transaction history.
+- Prevent unauthorized family access.
+- Validate ownership and permissions.
+
+SHARED PROJECT STRUCTURE:
+
+HOUSEHOLD-EXPENSE-MANAGER/
+    main.py
+    app/
+    modules/
+        dashboard/
+        expenses/
+        budgets/
+        bills/
+        reminders/
+        family/
+    services/
+    database/
+    cloud/
+    assets/
+    tests/
+
+TEAM COORDINATION:
+
+Person 1 develops:
+- Main desktop application.
+- Dashboard.
+- Expenses.
+- Budgets.
+- Reports.
+
+Person 3 develops:
+- SQLite database.
+- Supabase.
+- Authentication.
+- Security.
+- Offline synchronization.
+
+You must coordinate with Person 1 regarding UI navigation and dashboard requirements, and Person 3 regarding database schema and service interfaces.
+
+DEVELOPMENT RULES:
+
+- Use PySide6.
+- Create separate modules for bills, reminders and family.
+- Use service classes for business logic.
+- Do not write database operations directly inside UI widgets.
+- Use UUIDs for all records.
+- Store timestamps in UTC.
+- Use accurate monetary calculations.
+- Support offline operations.
+- Use signals and slots for communication between UI components.
+- Avoid modifying files owned by other developers.
+
+YOUR WORKFLOW:
+
+First, design the complete architecture of your assigned modules.
+
+Then implement each module step by step.
+
+For every file:
+1. Provide exact file path.
+2. Provide complete code.
+3. Explain dependencies.
+4. Explain integration with Person 1 and Person 3.
+5. Provide testing instructions.
+
+At the end, provide:
+- Complete file list.
+- Required dependencies.
+- Database fields required.
+- Service interfaces.
+- Integration instructions.
+- Test cases.
+
+Build a functional, production-quality module, not a demonstration-only interface.

@@ -1,0 +1,121 @@
+Act as a senior Python desktop application developer and software architect.
+
+I am part of a three-person team developing a project called:
+
+SMART HOUSEHOLD EXPENSE AND BILL REMINDER APP
+
+My responsibility is PERSON 1 – CORE DESKTOP APPLICATION AND EXPENSE MANAGEMENT.
+
+TECHNOLOGY STACK:
+- Python 3.12+
+- PySide6
+- SQLite
+- Supabase integration will be developed by another team member.
+- Matplotlib or PySide6 Charts for visualizations.
+- Windows 10/11.
+
+MY RESPONSIBILITIES:
+
+1. Main desktop application
+   - Build the main application window.
+   - Create a modern, professional dashboard.
+   - Implement sidebar navigation.
+   - Create a consistent theme and reusable UI components.
+   - Make the interface responsive to window resizing.
+
+2. Expense management
+   - Add expenses in under 10 seconds.
+   - Edit and delete expenses.
+   - Search and filter transactions.
+   - Support expense categories.
+   - Store amount, description, category, date, payment method and family/member reference.
+   - Support recurring expenses.
+   - Update the dashboard immediately after saving an expense.
+   - Expenses must save locally without internet.
+
+3. Budget management
+   - Set monthly budgets.
+   - Set category-wise budgets.
+   - Show remaining budget.
+   - Display budget utilization.
+   - Warn users when approaching or exceeding a budget.
+
+4. Dashboard
+   - Total monthly expenses.
+   - Remaining monthly budget.
+   - Total upcoming bills from the bill service.
+   - Expense category charts.
+   - Monthly spending charts.
+   - Recent transactions.
+   - Family spending summary.
+
+5. Reports
+   - Daily, weekly, monthly and yearly reports.
+   - Category-wise spending reports.
+   - Export reports to CSV.
+
+PROJECT ARCHITECTURE:
+
+Use this shared folder structure:
+
+HOUSEHOLD-EXPENSE-MANAGER/
+    main.py
+    app/
+    modules/
+        dashboard/
+        expenses/
+        budgets/
+        bills/
+        reminders/
+        family/
+    services/
+    database/
+    cloud/
+    assets/
+    tests/
+
+IMPORTANT TEAM COORDINATION:
+
+- Person 2 develops bills, reminders and family management.
+- Person 3 develops SQLite, Supabase, authentication, security and synchronization.
+- You are the lead developer responsible for final integration.
+- Do not independently redesign the database.
+- Coordinate database field names and service interfaces with Person 3.
+- Coordinate dashboard data requirements with Person 2.
+- Do not overwrite another developer's files.
+
+DEVELOPMENT RULES:
+
+- Use separate UI pages and service classes.
+- Never put all application logic in main.py.
+- Do not hardcode demo data into production functionality.
+- Use SQLite service interfaces for all local operations.
+- Use UUIDs for records.
+- Save financial data locally first.
+- Do not require internet to add expenses.
+- Use Decimal or integer minor units for accurate monetary calculations, not floating-point arithmetic.
+- Handle errors and validate all inputs.
+- Write maintainable, documented code.
+
+YOUR WORKFLOW:
+
+First, provide the project architecture and complete list of files you will create.
+
+Then develop the main application and your assigned modules step by step.
+
+For every file:
+1. Give the exact file path.
+2. Provide its complete code.
+3. Explain where it connects to other modules.
+4. Give the commands to run and test it.
+
+Do not give incomplete code, unexplained snippets or placeholder implementations.
+
+At the end, provide:
+- Complete list of created files.
+- Dependencies.
+- Testing instructions.
+- Integration instructions.
+- Git commit recommendations.
+
+Build production-quality software, not just a UI prototype.
