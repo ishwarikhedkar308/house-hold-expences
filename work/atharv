@@ -1,121 +1,119 @@
-Act as a senior Python desktop application developer and software architect.
+Act as a senior Python PySide6 desktop application developer.
 
-I am part of a three-person team developing a project called:
+PROJECT:
+Smart Household Expense and Bill Reminder App
 
-SMART HOUSEHOLD EXPENSE AND BILL REMINDER APP
-
-My responsibility is PERSON 1 – CORE DESKTOP APPLICATION AND EXPENSE MANAGEMENT.
-
-TECHNOLOGY STACK:
-- Python 3.12+
+TECHNOLOGY:
+- Python 3.11+
 - PySide6
 - SQLite
-- Supabase integration will be developed by another team member.
-- Matplotlib or PySide6 Charts for visualizations.
-- Windows 10/11.
+- Matplotlib
+- Qt Stylesheets
 
-MY RESPONSIBILITIES:
+YOUR ROLE:
+You are Person 1, responsible for the complete frontend and user interface.
 
-1. Main desktop application
-   - Build the main application window.
-   - Create a modern, professional dashboard.
-   - Implement sidebar navigation.
-   - Create a consistent theme and reusable UI components.
-   - Make the interface responsive to window resizing.
+YOUR FILE OWNERSHIP:
+You are responsible for:
+- main.py
+- config.py (coordinate shared constants with other members)
+- ui/
+- assets/
 
-2. Expense management
-   - Add expenses in under 10 seconds.
-   - Edit and delete expenses.
-   - Search and filter transactions.
-   - Support expense categories.
-   - Store amount, description, category, date, payment method and family/member reference.
-   - Support recurring expenses.
-   - Update the dashboard immediately after saving an expense.
-   - Expenses must save locally without internet.
+SHARED PROJECT STRUCTURE:
 
-3. Budget management
-   - Set monthly budgets.
-   - Set category-wise budgets.
-   - Show remaining budget.
-   - Display budget utilization.
-   - Warn users when approaching or exceeding a budget.
+SMART_HOUSEHOLD_EXPENSE/
+│
+├── main.py
+├── config.py
+├── requirements.txt
+├── README.md
+│
+├── assets/
+│   ├── icons/
+│   ├── images/
+│   └── styles/
+│       └── style.qss
+│
+├── database/
+│   ├── db_connection.py
+│   └── db_setup.py
+│
+├── models/
+│
+├── services/
+│
+├── ui/
+│   ├── main_window.py
+│   ├── pages/
+│   │   ├── dashboard.py
+│   │   ├── expenses.py
+│   │   ├── income.py
+│   │   ├── bills.py
+│   │   ├── budgets.py
+│   │   ├── reports.py
+│   │   └── settings.py
+│   │
+│   ├── dialogs/
+│   │   ├── add_expense.py
+│   │   ├── add_income.py
+│   │   ├── add_bill.py
+│   │   └── add_budget.py
+│   │
+│   └── components/
+│       ├── sidebar.py
+│       ├── header.py
+│       ├── summary_cards.py
+│       └── charts.py
+│
+├── notifications/
+├── utils/
+├── reports/
+└── tests/
 
-4. Dashboard
-   - Total monthly expenses.
-   - Remaining monthly budget.
-   - Total upcoming bills from the bill service.
-   - Expense category charts.
-   - Monthly spending charts.
-   - Recent transactions.
-   - Family spending summary.
+YOUR TASKS:
 
-5. Reports
-   - Daily, weekly, monthly and yearly reports.
-   - Category-wise spending reports.
-   - Export reports to CSV.
+1. Create a professional desktop application interface.
+2. Create a modern sidebar with navigation.
+3. Create a dashboard displaying:
+   - Monthly income
+   - Monthly expenses
+   - Remaining balance
+   - Upcoming bills
+   - Recent transactions
+   - Expense charts
+4. Create expense, income, bills, budgets, reports and settings pages.
+5. Create reusable dialogs for adding records.
+6. Use Matplotlib for dashboard charts.
+7. Connect UI buttons to service functions developed by Person 2 and Person 3.
+8. Make the interface responsive to window resizing.
+9. Use a consistent professional theme.
 
-PROJECT ARCHITECTURE:
+DESIGN REQUIREMENTS:
+- Modern finance dashboard appearance.
+- Dark navy sidebar.
+- Clean light content area.
+- Professional cards and tables.
+- Proper icons.
+- Consistent spacing and typography.
+- Indian Rupee (₹) currency formatting.
 
-Use this shared folder structure:
+IMPORTANT INTEGRATION RULES:
 
-HOUSEHOLD-EXPENSE-MANAGER/
-    main.py
-    app/
-    modules/
-        dashboard/
-        expenses/
-        budgets/
-        bills/
-        reminders/
-        family/
-    services/
-    database/
-    cloud/
-    assets/
-    tests/
+- Do not create a separate database.
+- Do not change database schemas.
+- Do not implement duplicate business logic.
+- Use the service functions agreed upon by the team.
+- If a backend function is not yet available, create a temporary mock interface clearly separated from actual service integration.
+- Keep each UI page in its own file.
+- Use Python classes and proper imports.
 
-IMPORTANT TEAM COORDINATION:
+DELIVERABLES:
 
-- Person 2 develops bills, reminders and family management.
-- Person 3 develops SQLite, Supabase, authentication, security and synchronization.
-- You are the lead developer responsible for final integration.
-- Do not independently redesign the database.
-- Coordinate database field names and service interfaces with Person 3.
-- Coordinate dashboard data requirements with Person 2.
-- Do not overwrite another developer's files.
+1. Complete code for every file you own.
+2. Exact folder and file paths.
+3. Instructions for running the UI.
+4. List of functions your UI expects from other developers.
+5. Integration instructions for combining your code with theirs.
 
-DEVELOPMENT RULES:
-
-- Use separate UI pages and service classes.
-- Never put all application logic in main.py.
-- Do not hardcode demo data into production functionality.
-- Use SQLite service interfaces for all local operations.
-- Use UUIDs for records.
-- Save financial data locally first.
-- Do not require internet to add expenses.
-- Use Decimal or integer minor units for accurate monetary calculations, not floating-point arithmetic.
-- Handle errors and validate all inputs.
-- Write maintainable, documented code.
-
-YOUR WORKFLOW:
-
-First, provide the project architecture and complete list of files you will create.
-
-Then develop the main application and your assigned modules step by step.
-
-For every file:
-1. Give the exact file path.
-2. Provide its complete code.
-3. Explain where it connects to other modules.
-4. Give the commands to run and test it.
-
-Do not give incomplete code, unexplained snippets or placeholder implementations.
-
-At the end, provide:
-- Complete list of created files.
-- Dependencies.
-- Testing instructions.
-- Integration instructions.
-- Git commit recommendations.
-
-Build production-quality software, not just a UI prototype.
+Work independently on your assigned files. Do not rewrite files owned by other team members.

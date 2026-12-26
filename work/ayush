@@ -1,180 +1,138 @@
-Act as a senior Python desktop application developer specializing in PySide6 and household finance management systems.
+Act as a senior Python backend developer and SQLite database architect.
 
-I am part of a three-person development team building:
+PROJECT:
+Smart Household Expense and Bill Reminder App
 
-SMART HOUSEHOLD EXPENSE AND BILL REMINDER APP
-
-My responsibility is PERSON 2 – BILLS, REMINDERS AND FAMILY MANAGEMENT.
-
-TECHNOLOGY STACK:
-- Python 3.12+
-- PySide6
+TECHNOLOGY:
+- Python 3.11+
 - SQLite
-- Supabase will be integrated by Person 3.
-- Windows 10/11.
+- PySide6 compatibility
+- Pandas
+- Matplotlib
 
-MY RESPONSIBILITIES:
+YOUR ROLE:
+You are Person 2, responsible for database architecture and financial management backend.
 
-1. BILL MANAGEMENT
+YOUR FILE OWNERSHIP:
 
-Build a complete bill management module.
+database/
+├── __init__.py
+├── db_connection.py
+└── db_setup.py
 
-Features:
-- Add bills.
-- Edit bills.
-- Delete bills.
-- Electricity bills.
-- Water bills.
-- Internet bills.
-- Mobile recharge.
-- House rent.
-- Loan EMIs.
-- Insurance.
-- Custom bills.
-- Bill amount.
-- Bill due date.
-- Recurring bill frequency.
-- Payment status.
-- Mark bill as paid.
-- Payment history.
-- Pending and overdue bill tracking.
+models/
+├── __init__.py
+├── expense_model.py
+├── income_model.py
+├── bill_model.py
+├── budget_model.py
+└── category_model.py
 
-2. REMINDER SYSTEM
+services/
+├── __init__.py
+├── expense_service.py
+├── income_service.py
+└── budget_service.py
 
-Build a reminder system.
+YOUR TASKS:
 
-Features:
-- Remind users before the due date.
-- Configure reminder intervals.
-- Upcoming bills notifications.
-- Due today notifications.
-- Overdue notifications.
-- Recurring reminders.
-- Desktop notifications.
-- Prevent duplicate notifications.
-- Continue working offline.
+1. DATABASE DEVELOPMENT
 
-Default reminder schedule:
-- 7 days before.
-- 3 days before.
-- 1 day before.
-- On due date.
+Create a properly structured SQLite database named:
+household_expenses.db
 
-Allow users to customize this schedule.
+Create tables:
 
-3. FAMILY MANAGEMENT
+- expenses
+- income
+- bills
+- budgets
+- categories
+- settings
 
-Build family management functionality.
+Include:
+- Primary keys
+- Foreign keys where appropriate
+- Date and timestamp fields
+- Amount validation
+- Transaction safety
+- Database indexes where useful
 
-Features:
-- Create family.
-- Edit family name.
-- Delete family.
-- Add family members.
-- Remove family members.
-- Assign family owner.
-- Support admin and member roles.
-- Display member information.
-- Track member-specific expenses.
-- Track total family spending.
+Coordinate the bills table schema with Person 3 before finalizing it.
 
-4. SHARED EXPENSE MANAGEMENT
+2. EXPENSE MANAGEMENT
 
 Implement:
-- Equal expense splitting.
-- Custom amount splitting.
-- Percentage-based splitting.
-- Member-wise contribution.
-- Paid-by member tracking.
-- Outstanding balance calculation.
-- Shared expense history.
+- Add expense
+- Update expense
+- Delete expense
+- Get all expenses
+- Search expenses
+- Filter by category
+- Filter by date
+- Calculate daily expenses
+- Calculate monthly expenses
 
-Example:
+3. INCOME MANAGEMENT
 
-A family spends ₹3,000 on groceries.
+Implement:
+- Add income
+- Update income
+- Delete income
+- Get income records
+- Calculate monthly income
 
-Member A: ₹1,000
-Member B: ₹1,000
-Member C: ₹1,000
+4. BUDGET MANAGEMENT
 
-Total: ₹3,000.
+Implement:
+- Set monthly budget
+- Update budget
+- Delete budget
+- Get category-wise budget
+- Calculate budget utilization
+- Detect budget exceeded
+- Return remaining budget
 
-5. DATA SAFETY
+5. FINANCIAL CALCULATIONS
 
-- Never permanently delete historical financial records simply because a member is removed.
-- Implement soft deletion where appropriate.
-- Preserve transaction history.
-- Prevent unauthorized family access.
-- Validate ownership and permissions.
+Implement:
+- Total monthly income
+- Total monthly expenses
+- Remaining balance
+- Category-wise expenses
+- Monthly savings
+- Income versus expense summaries
 
-SHARED PROJECT STRUCTURE:
+6. INTEGRATION CONTRACT
 
-HOUSEHOLD-EXPENSE-MANAGER/
-    main.py
-    app/
-    modules/
-        dashboard/
-        expenses/
-        budgets/
-        bills/
-        reminders/
-        family/
-    services/
-    database/
-    cloud/
-    assets/
-    tests/
+Coordinate with Person 1 to provide simple service functions for the UI.
 
-TEAM COORDINATION:
+Coordinate with Person 3 regarding:
+- Shared database connection
+- Bills table structure
+- Bill payment status
+- Reminder-related dates
 
-Person 1 develops:
-- Main desktop application.
-- Dashboard.
-- Expenses.
-- Budgets.
-- Reports.
+Use a common database connection and never create separate databases.
 
-Person 3 develops:
-- SQLite database.
-- Supabase.
-- Authentication.
-- Security.
-- Offline synchronization.
+IMPORTANT RULES:
 
-You must coordinate with Person 1 regarding UI navigation and dashboard requirements, and Person 3 regarding database schema and service interfaces.
+- Use parameterized SQL queries.
+- Never hardcode financial records.
+- Handle invalid amounts and dates.
+- Use Decimal where appropriate for monetary calculations.
+- Use transactions for multi-step database changes.
+- Avoid circular imports.
+- Do not modify UI files.
+- Do not implement the notification system.
 
-DEVELOPMENT RULES:
+DELIVERABLES:
 
-- Use PySide6.
-- Create separate modules for bills, reminders and family.
-- Use service classes for business logic.
-- Do not write database operations directly inside UI widgets.
-- Use UUIDs for all records.
-- Store timestamps in UTC.
-- Use accurate monetary calculations.
-- Support offline operations.
-- Use signals and slots for communication between UI components.
-- Avoid modifying files owned by other developers.
+1. Complete code for all files you own.
+2. Database schema documentation.
+3. Function names and parameters.
+4. Sample database records for testing.
+5. Integration instructions for Person 1 and Person 3.
+6. Unit tests for your backend functions.
 
-YOUR WORKFLOW:
-
-First, design the complete architecture of your assigned modules.
-
-Then implement each module step by step.
-
-For every file:
-1. Provide exact file path.
-2. Provide complete code.
-3. Explain dependencies.
-4. Explain integration with Person 1 and Person 3.
-5. Provide testing instructions.
-
-At the end, provide:
-- Complete file list.
-- Required dependencies.
-- Database fields required.
-- Service interfaces.
-- Integration instructions.
-- Test cases.
-
-Build a functional, production-quality module, not a demonstration-only interface.
+Work independently. Keep all interfaces stable so the other two developers can integrate their modules without changing your implementation.

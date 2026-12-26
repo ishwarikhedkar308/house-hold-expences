@@ -1,231 +1,154 @@
-Act as a senior backend architect and database engineer specializing in Python, SQLite, Supabase, PostgreSQL, data security and offline-first desktop applications.
+Act as a senior Python developer specializing in scheduling, desktop notifications, financial reporting and automation.
 
-I am part of a three-person team building:
+PROJECT:
+Smart Household Expense and Bill Reminder App
 
-SMART HOUSEHOLD EXPENSE AND BILL REMINDER APP
-
-My responsibility is PERSON 3 – DATABASE, CLOUD BACKEND, SECURITY AND SYNCHRONIZATION.
-
-TECHNOLOGY STACK:
-- Python 3.12+
+TECHNOLOGY:
+- Python 3.11+
 - SQLite
-- Supabase PostgreSQL
-- Supabase Auth
-- PySide6 desktop frontend integration.
-- SQLCipher for local database encryption.
-- Windows 10/11.
+- PySide6
+- APScheduler
+- Pandas
+- OpenPyXL
+- ReportLab
 
-MY RESPONSIBILITIES:
+YOUR ROLE:
+You are Person 3, responsible for bill management, reminders, notifications and reporting.
 
-1. SQLITE DATABASE
+YOUR FILE OWNERSHIP:
 
-Design the complete local database.
+notifications/
+├── __init__.py
+├── notification_manager.py
+└── reminder_scheduler.py
 
-Required tables:
-- users
-- families
-- family_members
-- expenses
-- categories
-- bills
-- reminders
-- budgets
-- budget_categories
-- expense_splits
-- sync_queue
-- sync_metadata
+services/
+├── bill_service.py
+└── report_service.py
 
-Requirements:
-- UUID primary keys.
-- Foreign key relationships.
-- Appropriate indexes.
-- Created and updated timestamps.
-- Soft deletion.
-- Data validation.
-- Database migrations.
-- Transaction safety.
+utils/
+├── __init__.py
+├── date_utils.py
+├── currency_utils.py
+├── validators.py
+└── export_utils.py
 
-2. SUPABASE BACKEND
+reports/
+└── generated/
 
-Create the corresponding cloud PostgreSQL database.
-
-Implement:
-- User authentication.
-- Family management support.
-- Financial data storage.
-- Family membership relationships.
-- Expense storage.
-- Bill storage.
-- Budget storage.
-- Shared expenses.
-- Sync metadata.
-
-3. ROW LEVEL SECURITY
-
-Create secure Supabase RLS policies.
-
-Requirements:
-- Users can access only their own private information.
-- Family members can access only authorized family records.
-- Admins can manage family members.
-- Only authorized users can delete families.
-- Members cannot access unrelated families.
-- Prevent unauthorized expense and bill modifications.
-
-Never expose the Supabase service-role key in the desktop application.
-
-4. OFFLINE-FIRST SYNCHRONIZATION
-
-This is the most important responsibility.
-
-The application must save every expense immediately to SQLite, even without internet.
-
-Implement:
-- Pending sync queue.
-- Automatic synchronization when internet returns.
-- Retry mechanism.
-- Duplicate prevention.
-- Idempotent cloud operations.
-- Sync status tracking.
-- Deleted-record synchronization.
-- Conflict detection.
-- Conflict resolution.
-- Remote-to-local synchronization.
-- Sync error logging.
-
-Every financial record should have:
-- UUID.
-- created_at.
-- updated_at.
-- deleted_at.
-- version.
-- sync status on the local database.
-
-Do not silently overwrite newer financial records.
-
-5. SECURITY
-
-Implement:
-- SQLCipher database encryption.
-- Secure key storage using Windows Credential Manager.
-- HTTPS cloud communication.
-- Secure authentication token handling.
-- Logout and session expiration.
-- RLS verification.
-- Safe handling of local database files.
-- Secure backup and restore procedures.
-
-6. DATABASE SERVICE INTERFACES
-
-Provide clear functions that other developers can call.
-
-Examples:
-
-Expense:
-- add_expense()
-- update_expense()
-- delete_expense()
-- get_expenses()
-
-Bills:
-- add_bill()
-- update_bill()
-- get_bills()
-
-Family:
-- create_family()
-- add_family_member()
-- remove_family_member()
-- delete_family()
-
-Budget:
-- create_budget()
-- update_budget()
-- get_budget()
-
-Synchronization:
-- sync_pending_changes()
-- download_remote_changes()
-- get_sync_status()
-
-Coordinate the exact function arguments and return formats with the other developers.
-
-SHARED PROJECT STRUCTURE:
-
-HOUSEHOLD-EXPENSE-MANAGER/
-    main.py
-    app/
-    modules/
-    services/
-    database/
-        schema.sql
-        migrations/
-        local_db.py
-    cloud/
-        supabase_client.py
-        auth_service.py
-        sync_engine.py
-    assets/
-    tests/
-
-TEAM COORDINATION:
-
-Person 1 develops:
-- Desktop application.
-- Dashboard.
-- Expenses.
-- Budgets.
-- Reports.
-
-Person 2 develops:
-- Bills.
-- Reminders.
-- Family management.
-- Shared expenses.
-
-You develop the database and backend infrastructure required by both.
+tests/
+├── test_bills.py
+└── test_reports.py
 
 IMPORTANT:
+The shared database and basic finance architecture are developed by Person 2. Coordinate with Person 2 before using or changing database tables.
 
-Before implementing, publish a shared database contract containing:
-- Table names.
-- Column names and data types.
-- Primary and foreign keys.
-- Service function signatures.
-- Expected return formats.
-- Error handling conventions.
+YOUR TASKS:
 
-Do not independently rename columns after other developers start using the schema.
+1. BILL MANAGEMENT
 
-YOUR WORKFLOW:
+Support:
+- Add bill
+- Edit bill
+- Delete bill
+- View all bills
+- Search bills
+- Electricity bills
+- Water bills
+- Internet bills
+- Mobile recharge
+- Rent
+- EMI
+- Other household bills
 
-First, produce:
-1. Database ER diagram.
-2. SQLite schema.
-3. Supabase PostgreSQL schema.
-4. RLS policies.
-5. Service interface documentation.
-6. Offline synchronization architecture.
+2. BILL STATUS
 
-Then implement each component step by step.
+Support:
+- Paid
+- Unpaid
+- Overdue
+- Upcoming
 
-For every file:
-- Provide exact file path.
-- Provide complete code.
-- Explain dependencies.
-- Provide SQL migration scripts.
-- Provide setup instructions.
-- Provide testing instructions.
+Store:
+- Bill name
+- Amount
+- Due date
+- Category
+- Payment status
+- Payment date
+- Recurring frequency
 
-At the end, deliver:
-- Complete database files.
-- Supabase SQL scripts.
-- RLS policies.
-- Authentication implementation.
-- Offline sync engine.
-- Security test cases.
-- Integration instructions.
+3. REMINDER SYSTEM
 
-Do not build a fake synchronization system. Implement actual SQLite-to-Supabase synchronization with proper conflict handling.
+Implement:
+- Upcoming bill reminders
+- Due today reminders
+- Overdue bill notifications
+- Configurable reminder intervals
+- Automatic recurring bill generation
 
-Build production-quality backend infrastructure.
+Use APScheduler or an appropriate background scheduling approach.
+
+Ensure reminders do not repeatedly notify the user unnecessarily.
+
+4. REPORT GENERATION
+
+Implement:
+- Daily expense report
+- Weekly expense report
+- Monthly expense report
+- Category-wise report
+- Income versus expense report
+- Unpaid bills report
+- Budget utilization report
+
+5. EXPORT FEATURES
+
+Support:
+- PDF export using ReportLab
+- Excel export using OpenPyXL
+- CSV export
+
+6. INTEGRATION WITH UI
+
+Coordinate with Person 1.
+
+Provide service functions that the UI can call.
+
+Example:
+- get_all_bills()
+- add_bill()
+- update_bill()
+- delete_bill()
+- get_upcoming_bills()
+- mark_bill_paid()
+- generate_monthly_report()
+- export_report_pdf()
+- export_report_excel()
+
+7. INTEGRATION WITH PERSON 2
+
+- Reuse the shared SQLite connection.
+- Never create another database.
+- Do not modify Person 2's database schema without agreement.
+- Agree on bill fields and recurring bill logic before implementation.
+
+IMPORTANT RULES:
+
+- Handle date and timezone correctly.
+- Prevent duplicate recurring bills.
+- Validate payment dates and amounts.
+- Handle missing records gracefully.
+- Do not modify UI files.
+- Do not modify Person 2's finance services.
+
+DELIVERABLES:
+
+1. Complete code for all files you own.
+2. Function documentation.
+3. Reminder scheduling instructions.
+4. PDF and Excel export implementation.
+5. Unit tests.
+6. Integration instructions for Person 1 and Person 2.
+
+Work independently on your assigned files. Do not rewrite files owned by other team members.
