@@ -42,12 +42,16 @@ def get_dashboard_summary():
                 ELSE 'Upcoming'
             END AS status
         FROM bills
-        WHERE status = 'unpaid'
-          AND due_date >= date('now', 'localtime')
-        ORDER BY due_date ASC
-        LIMIT 5
-        """,
-        (today.isoformat(), today.isoformat()),
+        WHERE LOWER(status) = 'unpaid'
+  AND due_date <= date(?, '+30 days')
+ORDER BY due_date ASC
+LIMIT 5
+""",
+(
+    today.isoformat(),
+    today.isoformat(),
+    today.isoformat(),
+),
     )
 
     recent_expenses = fetch_all(
