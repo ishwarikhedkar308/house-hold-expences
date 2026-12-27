@@ -1,7 +1,7 @@
 """UI adapter only. No database access or business logic."""
 from importlib import import_module
 
-USE_MOCK_DATA = True  # Set False once backend services match the contract below.
+USE_MOCK_DATA = False # Set False once backend services match the contract below.
 
 def _call(module, function, *args, **kwargs):
     return getattr(import_module(module), function)(*args, **kwargs)

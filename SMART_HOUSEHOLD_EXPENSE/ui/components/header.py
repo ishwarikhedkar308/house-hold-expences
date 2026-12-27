@@ -1,4 +1,10 @@
-from PySide6.QtWidgets import QWidget, QHBoxLayout, QLabel, QLineEdit
+from PySide6.QtWidgets import (
+    QWidget,
+    QHBoxLayout,
+    QVBoxLayout,
+    QLabel,
+    QLineEdit
+)
 from PySide6.QtCore import QDate
 
 class Header(QWidget):

@@ -89,6 +89,12 @@ _default_service = BillService()
 
 
 def add_bill(payload):
+    payload = dict(payload)
+
+    # Convert the UI field to the database/service field.
+    if "name" in payload and "bill_name" not in payload:
+        payload["bill_name"] = payload.pop("name")
+
     return _default_service.add_bill(payload)
 
 
