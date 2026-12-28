@@ -1,33 +1,351 @@
-* { font-family: "Segoe UI", "Arial"; font-size: 10pt; }
-QMainWindow, #root { background: #F4F6FA; }
-#sidebar { background: #111C35; }
-#brand { color: #FFFFFF; font-size: 15pt; font-weight: 700; letter-spacing: 1px; }
-#sidebarCaption { color: #8390AA; font-size: 8pt; font-weight: 700; letter-spacing: 1px; }
-#navButton { color: #B8C2D6; background: transparent; border: 0; border-radius: 8px; text-align: left; padding: 12px 10px; font-size: 10pt; }
-#navButton:hover { background: #1D2A48; color: white; }
-#navButton:checked { background: #315CE8; color: white; font-weight: 600; }
-#sidebarLine { color: #2B3854; }
-#sidebarFoot { color: #8793AA; font-size: 9pt; }
-#contentArea { background: #F4F6FA; }
-#eyebrow { color: #667085; font-size: 8pt; font-weight: 700; letter-spacing: 1.2px; }
-#muted { color: #7B8497; font-size: 9pt; }
-#pageTitle { color: #182230; font-size: 21pt; font-weight: 700; }
-#panelTitle { color: #182230; font-size: 12pt; font-weight: 700; padding-bottom: 5px; }
-#summaryCard, QFrame#summaryCard { background: white; border: 1px solid #E8ECF2; border-radius: 13px; }
-#cardLabel { color: #778197; font-size: 8pt; font-weight: 700; letter-spacing: .5px; }
-#cardValue { color: #17243C; font-size: 21pt; font-weight: 700; }
-#cardValue[accent="green"] { color: #14966B; }
-#cardValue[accent="red"] { color: #D64D5B; }
-#cardValue[accent="blue"] { color: #315CE8; }
-#panel { background: white; border: 1px solid #E8ECF2; border-radius: 13px; }
-QTableWidget { background: white; alternate-background-color: #F8FAFC; border: 0; gridline-color: #EDF0F4; color: #344054; selection-background-color: #E8EEFF; selection-color: #1D3FA8; }
-QHeaderView::section { background: #F8FAFC; color: #667085; border: 0; border-bottom: 1px solid #E7EBF1; padding: 10px; font-size: 8pt; font-weight: 700; }
-QLineEdit, QComboBox, QDateEdit, QDoubleSpinBox { background: white; color: #182230; border: 1px solid #D9DFE8; border-radius: 7px; padding: 9px 10px; min-height: 18px; }
-QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QDoubleSpinBox:focus { border: 1px solid #5275EF; }
-#primaryButton { background: #315CE8; color: white; border: 0; border-radius: 8px; padding: 10px 16px; font-weight: 600; }
-#primaryButton:hover { background: #244BD0; }
-#secondaryButton { background: white; color: #344054; border: 1px solid #D9DFE8; border-radius: 8px; padding: 9px 14px; }
-#avatar { background: #E8EEFF; color: #315CE8; border-radius: 18px; min-width: 36px; max-width: 36px; min-height: 36px; max-height: 36px; qproperty-alignment: AlignCenter; font-weight: 700; }
-#dialogTitle { color: #182230; font-size: 16pt; font-weight: 700; padding-bottom: 8px; }
-QDialog { background: #F8FAFC; }
-QCheckBox { color: #344054; spacing: 8px; }
+﻿/* =====================================================
+   SMART HOUSEHOLD FINANCE - BLUE PURPLE DARK THEME
+   ===================================================== */
+
+* {
+    font-family: "Barlow", "Segoe UI", Arial;
+    font-size: 10pt;
+}
+
+QMainWindow, QWidget#root {
+    background-color: #191835;
+    color: #FFFFFF;
+}
+
+/* MAIN CONTENT */
+QWidget {
+    color: #F4F6FF;
+}
+
+#contentArea {
+    background-color: #191835;
+}
+
+/* SIDEBAR */
+#sidebar {
+    background-color: #14132D;
+    border-right: 1px solid #302E58;
+}
+
+#brand {
+    color: #FFFFFF;
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#sidebarCaption {
+    color: #9291B5;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+#navButton {
+    color: #B9B9D5;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    text-align: left;
+    padding: 12px 10px;
+    font-size: 10pt;
+}
+
+#navButton:hover {
+    color: #FFFFFF;
+    background-color: #29284D;
+}
+
+#navButton:checked {
+    color: #FFFFFF;
+    background-color: #34336B;
+    border-left: 3px solid #4DB1FF;
+    font-weight: 700;
+}
+
+#sidebarLine {
+    color: #35335B;
+}
+
+#sidebarFoot {
+    color: #9291B5;
+    font-size: 9pt;
+}
+
+/* HEADER */
+#eyebrow {
+    color: #4DB1FF;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+#muted {
+    color: #A6A6C2;
+    font-size: 9pt;
+}
+
+#avatar {
+    background-color: #34336B;
+    color: #FFFFFF;
+    border: 1px solid #7876FD;
+    border-radius: 18px;
+    min-width: 36px;
+    max-width: 36px;
+    min-height: 36px;
+    max-height: 36px;
+    qproperty-alignment: AlignCenter;
+    font-weight: 700;
+}
+
+/* PAGE TITLES */
+#pageTitle {
+    color: #FFFFFF;
+    font-size: 23pt;
+    font-weight: 700;
+}
+
+#panelTitle {
+    color: #FFFFFF;
+    font-size: 12pt;
+    font-weight: 700;
+    padding-bottom: 7px;
+}
+
+/* SUMMARY CARDS */
+#summaryCard {
+    background-color: #242344;
+    border: 1px solid #38365F;
+    border-radius: 14px;
+}
+
+#summaryCard:hover {
+    border: 1px solid #4DB1FF;
+    background-color: #29274D;
+}
+
+#cardLabel {
+    color: #B7B6D0;
+    font-size: 9pt;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+#cardAmount, #cardValue {
+    color: #FFFFFF;
+    font-size: 21pt;
+    font-weight: 700;
+}
+
+#cardValue[accent="green"] {
+    color: #58D6B0;
+}
+
+#cardValue[accent="red"] {
+    color: #FF788C;
+}
+
+#cardValue[accent="blue"] {
+    color: #4DB1FF;
+}
+
+/* PANELS */
+#panel {
+    background-color: #222140;
+    border: 1px solid #38365F;
+    border-radius: 14px;
+}
+
+/* TABLES */
+QTableWidget {
+    background-color: #222140;
+    alternate-background-color: #292747;
+    border: 1px solid #38365F;
+    border-radius: 8px;
+    gridline-color: #38365F;
+    color: #F4F6FF;
+    selection-background-color: #3D477E;
+    selection-color: #FFFFFF;
+}
+
+QTableWidget::item {
+    padding: 8px;
+    border: none;
+}
+
+QHeaderView::section {
+    background-color: #302E58;
+    color: #D5D5F2;
+    border: none;
+    border-bottom: 1px solid #4A4779;
+    padding: 11px;
+    font-size: 9pt;
+    font-weight: 700;
+}
+
+/* INPUTS */
+QLineEdit, QComboBox, QDateEdit, QDoubleSpinBox,
+QSpinBox, QTextEdit, QPlainTextEdit {
+    background-color: #292747;
+    color: #FFFFFF;
+    border: 1px solid #49466F;
+    border-radius: 8px;
+    padding: 9px 10px;
+    min-height: 18px;
+    selection-background-color: #4B75C9;
+}
+
+QLineEdit:focus, QComboBox:focus, QDateEdit:focus,
+QDoubleSpinBox:focus, QSpinBox:focus,
+QTextEdit:focus, QPlainTextEdit:focus {
+    border: 1px solid #4DB1FF;
+}
+
+QLineEdit::placeholder {
+    color: #9291B5;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #292747;
+    color: #FFFFFF;
+    selection-background-color: #45427D;
+    border: 1px solid #49466F;
+}
+
+/* BUTTONS */
+#primaryButton {
+    background-color: #5554C9;
+    color: #FFFFFF;
+    border: 1px solid #7876FD;
+    border-radius: 9px;
+    padding: 10px 17px;
+    font-weight: 700;
+}
+
+#primaryButton:hover {
+    background-color: #6967E8;
+    border: 1px solid #4DB1FF;
+}
+
+#primaryButton:pressed {
+    background-color: #4140A8;
+}
+
+#secondaryButton {
+    background-color: #292747;
+    color: #FFFFFF;
+    border: 1px solid #49466F;
+    border-radius: 9px;
+    padding: 9px 15px;
+}
+
+#secondaryButton:hover {
+    background-color: #38365F;
+    border: 1px solid #4DB1FF;
+}
+
+/* DIALOGS */
+QDialog {
+    background-color: #191835;
+    color: #FFFFFF;
+}
+
+#dialogTitle {
+    color: #FFFFFF;
+    font-size: 17pt;
+    font-weight: 700;
+    padding-bottom: 8px;
+}
+
+QMessageBox {
+    background-color: #222140;
+}
+
+QMessageBox QLabel {
+    color: #FFFFFF;
+}
+
+/* CHECKBOXES */
+QCheckBox {
+    color: #E6E6F5;
+    spacing: 8px;
+}
+
+/* SCROLLBARS */
+QScrollBar:vertical {
+    background-color: #191835;
+    width: 9px;
+    margin: 0;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #5554A0;
+    border-radius: 4px;
+    min-height: 25px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #4DB1FF;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0;
+}
+
+QToolTip {
+    background-color: #302E58;
+    color: #FFFFFF;
+    border: 1px solid #7876FD;
+    padding: 5px;
+}
+
+/* SIDEBAR BRANDING DETAILS */
+#brand {
+    color: #FFFFFF;
+    font-size: 14pt;
+    font-weight: 700;
+}
+
+#sidebarFooterTitle {
+    color: #4DB1FF;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#logoFallback {
+    background-color: #34336B;
+    color: #FFFFFF;
+    border: 1px solid #4DB1FF;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 12pt;
+}
+
+#brand {
+    color: #FFFFFF;
+    font-size: 19pt;
+    font-weight: 700;
+}
+
+#sidebarFooterTitle {
+    color: #4DB1FF;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* DASHBOARD BUDGET PROGRESS */
+QProgressBar#budgetProgress {
+    background-color: #38365F;
+    border: none;
+    border-radius: 4px;
+    min-height: 9px;
+    max-height: 9px;
+}
+
+QProgressBar#budgetProgress::chunk {
+    background-color: #4DB1FF;
+    border-radius: 4px;
+}

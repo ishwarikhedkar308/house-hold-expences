@@ -1,0 +1,52 @@
+﻿/* NEBULA brand refinements */
+
+#sidebar {
+    background-color: #0D1129;
+    border-right: 1px solid #292E55;
+}
+
+#brand {
+    color: #FFFFFF;
+    font-size: 23pt;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+#sidebarFooterTitle {
+    color: #A78BFA;
+    font-size: 9pt;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding-top: 8px;
+}
+
+#navButton {
+    min-height: 22px;
+    padding: 11px 12px;
+    text-align: left;
+    font-weight: 600;
+}
+
+#navButton:checked {
+    background-color: #29204D;
+    color: #C4B5FD;
+    border: 1px solid #8B5CF6;
+}
+
+#headerSearch {
+    min-height: 20px;
+    padding: 10px 14px;
+    border-radius: 10px;
+}
+
+#avatar {
+    font-size: 13pt;
+    font-weight: 800;
+    background-color: #29204D;
+    color: #22D3EE;
+    border: 1px solid #8B5CF6;
+}
+
+#sidebarFoot {
+    line-height: 1.5;
+}

@@ -1,0 +1,1 @@
+Place optional SVG/PNG icons here. Sidebar uses text symbols to avoid external dependencies.\n

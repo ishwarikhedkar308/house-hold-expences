@@ -107,3 +107,11 @@ def list_expenses(filters=None):
         ]
 
     return expenses
+def delete_expense(expense_id):
+    return _default_service.delete_expense(expense_id)
+
+def delete_expense(expense_id):
+    return _default_service.delete_expense(expense_id)
+
+def delete_expense(expense_id):
+    return _default_service.delete_expense(expense_id)
